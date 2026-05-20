@@ -1,11 +1,164 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ro">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quiz</title>
+    <title>Quiz C/C++ - Instructiuni Alternative</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #1e3c72, #2a5298);
+            margin: 0;
+            padding: 0;
+            color: white;
+        }
+
+        .container {
+            width: 80%;
+            max-width: 800px;
+            margin: 40px auto;
+            background: rgba(255,255,255,0.1);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .question {
+            margin-bottom: 25px;
+            padding: 15px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 10px;
+        }
+
+        .question h3 {
+            margin-bottom: 10px;
+        }
+
+        label {
+            display: block;
+            margin: 8px 0;
+            cursor: pointer;
+        }
+
+        button {
+            display: block;
+            margin: 20px auto;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            background-color: #00c6ff;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #0072ff;
+        }
+
+        #result {
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        .correct {
+            color: lightgreen;
+        }
+
+        .wrong {
+            color: #ff8080;
+        }
+    </style>
 </head>
 <body>
-    <h1>Welcome to Quiz Nr 3</h1>
+
+<div class="container">
+    <h1>Quiz C/C++ - Instructiuni Alternative</h1>
+
+    <form id="quizForm">
+
+        <div class="question">
+            <h3>1. Ce instructiune alternativa executa un bloc de cod daca o conditie este adevarata?</h3>
+            <label><input type="radio" name="q1" value="a"> for</label>
+            <label><input type="radio" name="q1" value="b"> if</label>
+            <label><input type="radio" name="q1" value="c"> while</label>
+        </div>
+
+        <div class="question">
+            <h3>2. Ce instructiune se foloseste pentru alegerea intre mai multe cazuri?</h3>
+            <label><input type="radio" name="q2" value="a"> switch</label>
+            <label><input type="radio" name="q2" value="b"> do-while</label>
+            <label><input type="radio" name="q2" value="c"> break</label>
+        </div>
+
+        <div class="question">
+            <h3>3. Ce se poate folosi impreuna cu if pentru cazul fals?</h3>
+            <label><input type="radio" name="q3" value="a"> case</label>
+            <label><input type="radio" name="q3" value="b"> continue</label>
+            <label><input type="radio" name="q3" value="c"> else</label>
+        </div>
+
+        <div class="question">
+            <h3>4. Care operator reprezinta o instructiune conditionala scurta?</h3>
+            <label><input type="radio" name="q4" value="a"> ?: </label>
+            <label><input type="radio" name="q4" value="b"> ++ </label>
+            <label><input type="radio" name="q4" value="c"> && </label>
+        </div>
+
+        <div class="question">
+            <h3>5. Ce instructiune opreste executia unui caz din switch?</h3>
+            <label><input type="radio" name="q5" value="a"> stop</label>
+            <label><input type="radio" name="q5" value="b"> break</label>
+            <label><input type="radio" name="q5" value="c"> exit</label>
+        </div>
+
+        <button type="button" onclick="checkQuiz()">Verifica raspunsurile</button>
+
+    </form>
+
+    <div id="result"></div>
+</div>
+
+<script>
+    function checkQuiz() {
+
+        const answers = {
+            q1: "b",
+            q2: "a",
+            q3: "c",
+            q4: "a",
+            q5: "b"
+        };
+
+        let score = 0;
+
+        for (let question in answers) {
+            const selected = document.querySelector(`input[name="${question}"]:checked`);
+
+            if (selected && selected.value === answers[question]) {
+                score++;
+            }
+        }
+
+        const result = document.getElementById("result");
+
+        result.innerHTML = `Ai obtinut ${score} din 5 puncte!`;
+
+        if (score >= 4) {
+            result.className = "correct";
+        } else {
+            result.className = "wrong";
+        }
+    }
+</script>
+
 </body>
 </html>
